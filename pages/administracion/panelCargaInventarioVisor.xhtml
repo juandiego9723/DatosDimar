@@ -1,0 +1,507 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/pages/template/templateInicio.xhtml">
+	<ui:define name="body">
+		<h:head>
+			<link rel="stylesheet" href="/datosDimar/themecupertino3.css" />
+			<link rel="stylesheet" href="/datosDimar/pages/themedimar.css" />
+		</h:head>
+
+		<style type="text/css">
+			.carga-wrap {
+				max-width: 1080px;
+				margin: 14px auto 26px;
+				padding: 0 16px;
+				text-align: left;
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			}
+			.carga-topbar {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 12px;
+				margin-bottom: 16px;
+			}
+			.carga-title-box h2 {
+				margin: 0 0 4px 0;
+				font-size: 20px;
+				color: #0b3c6f;
+			}
+			.carga-title-box p {
+				margin: 0;
+				font-size: 13px;
+				color: #475569;
+			}
+			.carga-actions-top {
+				display: flex;
+				gap: 8px;
+				flex-wrap: wrap;
+			}
+			.carga-card {
+				background: #ffffff;
+				border: 1px solid #dbe3ed;
+				border-radius: 10px;
+				padding: 20px 24px;
+				box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+				margin-bottom: 16px;
+			}
+			.carga-grid {
+				display: grid;
+				grid-template-columns: 1.3fr 1fr;
+				gap: 18px;
+				align-items: start;
+			}
+			.carga-field {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				margin-bottom: 14px;
+			}
+			.carga-field label {
+				font-size: 13px;
+				font-weight: 700;
+				color: #0b3c6f;
+			}
+			.carga-dropzone {
+				border: 2px dashed #93c5fd;
+				background: #f8fafc;
+				border-radius: 8px;
+				padding: 18px;
+				text-align: center;
+				transition: border-color 0.2s, background 0.2s;
+			}
+			.carga-dropzone:hover {
+				border-color: #1a73c9;
+				background: #eff6ff;
+			}
+			.carga-dropzone input[type="file"] {
+				font-size: 13px;
+				color: #1e293b;
+				width: 100%;
+				cursor: pointer;
+			}
+			.carga-hint {
+				font-size: 12px;
+				color: #64748b;
+				margin-top: 6px;
+			}
+			.carga-select {
+				padding: 9px 12px;
+				border: 1px solid #cbd5e1;
+				border-radius: 6px;
+				font-size: 13px;
+				background: #fff;
+				color: #1e293b;
+			}
+			.carga-btn-row {
+				display: flex;
+				gap: 10px;
+				flex-wrap: wrap;
+				margin-top: 10px;
+			}
+			.c-btn {
+				border: none;
+				border-radius: 6px;
+				padding: 9px 16px;
+				font-size: 13px;
+				font-weight: 600;
+				cursor: pointer;
+				text-decoration: none;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 6px;
+			}
+			.c-btn-primary {
+				background: #1a73c9;
+				color: #ffffff !important;
+			}
+			.c-btn-primary:hover {
+				background: #0b4a8f;
+			}
+			.c-btn-success {
+				background: #15803d;
+				color: #ffffff !important;
+			}
+			.c-btn-success:hover {
+				background: #166534;
+			}
+			.c-btn-secondary {
+				background: #e2e8f0;
+				color: #1e293b !important;
+			}
+			.c-btn-secondary:hover {
+				background: #cbd5e1;
+			}
+			.c-btn:disabled {
+				background: #94a3b8 !important;
+				cursor: not-allowed;
+				opacity: 0.7;
+			}
+			.carga-status {
+				margin-top: 12px;
+				padding: 10px 14px;
+				border-radius: 6px;
+				font-size: 13px;
+				font-weight: 600;
+				display: none;
+			}
+			.carga-status.info {
+				display: block;
+				background: #eff6ff;
+				color: #1e40af;
+				border: 1px solid #bfdbfe;
+			}
+			.carga-status.ok {
+				display: block;
+				background: #dcfce7;
+				color: #166534;
+				border: 1px solid #86efac;
+			}
+			.carga-status.err {
+				display: block;
+				background: #fee2e2;
+				color: #991b1b;
+				border: 1px solid #fca5a5;
+			}
+			.carga-stats-grid {
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 12px;
+				margin-bottom: 14px;
+			}
+			.carga-stat-box {
+				background: #f8fafc;
+				border: 1px solid #e2e8f0;
+				border-radius: 8px;
+				padding: 10px 12px;
+			}
+			.carga-stat-box span {
+				display: block;
+				font-size: 11.5px;
+				color: #64748b;
+			}
+			.carga-stat-box strong {
+				font-size: 20px;
+				color: #0b3c6f;
+			}
+			.carga-table-wrap {
+				max-height: 310px;
+				overflow: auto;
+				border: 1px solid #e2e8f0;
+				border-radius: 8px;
+			}
+			.carga-table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 12px;
+			}
+			.carga-table th,
+			.carga-table td {
+				padding: 7px 10px;
+				border-bottom: 1px solid #e2e8f0;
+				text-align: left;
+				white-space: nowrap;
+			}
+			.carga-table th {
+				background: #f1f5f9;
+				color: #0b3c6f;
+				font-weight: 700;
+				position: sticky;
+				top: 0;
+			}
+			.carga-warn-list {
+				margin: 10px 0;
+				padding: 10px 14px;
+				background: #fffbeb;
+				border: 1px solid #fde68a;
+				border-radius: 6px;
+				color: #92400e;
+				font-size: 12px;
+			}
+			@media (max-width: 840px) {
+				.carga-grid,
+				.carga-stats-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+
+		<div class="carga-wrap">
+			<div class="carga-topbar">
+				<div class="carga-title-box">
+					<h2>Actualización de Inventario del Visor de Consulta (M5-FOR-183)</h2>
+					<p>Cargue el archivo Excel (.xlsx) o CSV (.csv) con el inventario de estaciones fijas o autónomas para alimentar la base de datos del visor.</p>
+				</div>
+				<div class="carga-actions-top">
+					<a class="c-btn c-btn-secondary" href="/datosDimar/visorConsulta/" target="_blank">Abrir Visor de Consulta</a>
+					<a class="c-btn c-btn-secondary" href="/datosDimar/pages/administracion/panelAdministracion.xhtml">Volver al Panel de Administración</a>
+				</div>
+			</div>
+
+			<div class="carga-card">
+				<div class="carga-grid">
+					<div class="carga-field">
+						<label for="inArchivoInventario">1. Seleccione el archivo de inventario (.xlsx o .csv)</label>
+						<div class="carga-dropzone">
+							<input id="inArchivoInventario" type="file" accept=".xlsx,.csv,.txt" />
+							<div class="carga-hint">
+								Soporta el formato oficial Excel <strong>M5-FOR-183 (.xlsx)</strong> con sus hojas de catálogo e inventario, o archivo <strong>.csv</strong> separado por punto y coma (;).
+							</div>
+						</div>
+					</div>
+
+					<div class="carga-field">
+						<label for="selModoCarga">2. Modo de actualización en Base de Datos</label>
+						<select id="selModoCarga" class="carga-select">
+							<option value="actualizar">Actualizar / Agregar registros por ID (Upsert)</option>
+							<option value="reemplazar">Reemplazar todo el inventario con este archivo</option>
+						</select>
+						<div class="carga-hint">
+							<strong>Actualizar / Agregar:</strong> actualiza los registros cuyo No. de inventario ya exista y agrega los nuevos.<br />
+							<strong>Reemplazar todo:</strong> sustituye la totalidad de registros del visor por los del archivo cargado.
+						</div>
+					</div>
+				</div>
+
+				<div class="carga-btn-row">
+					<button type="button" id="btnPrevisualizar" class="c-btn c-btn-primary">
+						1. Validar y Previsualizar Archivo
+					</button>
+					<button type="button" id="btnEjecutarCarga" class="c-btn c-btn-success" disabled="disabled">
+						2. Guardar y Actualizar Base de Datos
+					</button>
+					<button type="button" id="btnDescargarActualCsv" class="c-btn c-btn-secondary">
+						Descargar Inventario Actual (.csv)
+					</button>
+				</div>
+
+				<div id="boxEstadoCarga" class="carga-status"></div>
+			</div>
+
+			<div id="cardPrevisualizacion" class="carga-card" style="display: none;">
+				<h3 style="margin: 0 0 12px 0; color: #0b3c6f; font-size: 15px;">Resumen de Validación del Archivo</h3>
+
+				<div class="carga-stats-grid">
+					<div class="carga-stat-box">
+						<span>Series / Registros detectados</span>
+						<strong id="stTotalRegistros">0</strong>
+					</div>
+					<div class="carga-stat-box">
+						<span>Estaciones únicas</span>
+						<strong id="stEstacionesUnicas">0</strong>
+					</div>
+					<div class="carga-stat-box">
+						<span>Vínculos de variables BODC</span>
+						<strong id="stTotalVariables">0</strong>
+					</div>
+					<div class="carga-stat-box">
+						<span>Parámetros en catálogo</span>
+						<strong id="stTotalCatalogo">0</strong>
+					</div>
+				</div>
+
+				<div id="boxAdvertencias" class="carga-warn-list" style="display: none;"></div>
+
+				<h4 style="margin: 12px 0 8px; color: #334155; font-size: 13px;">Vista previa de los primeros registros detectados</h4>
+				<div class="carga-table-wrap">
+					<table class="carga-table">
+						<thead>
+							<tr>
+								<th>No.</th>
+								<th>País</th>
+								<th>Proveedor</th>
+								<th>Tipo de Datos</th>
+								<th>Estación</th>
+								<th>Departamento / Litoral</th>
+								<th>Latitud (Y)</th>
+								<th>Longitud (X)</th>
+								<th>Estado</th>
+								<th>Variables BODC</th>
+								<th>Disciplinas</th>
+							</tr>
+						</thead>
+						<tbody id="tbodyMuestra"></tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<script type="text/javascript">
+		//<![CDATA[
+		(function () {
+			var inArchivo = document.getElementById("inArchivoInventario");
+			var selModo = document.getElementById("selModoCarga");
+			var btnPrev = document.getElementById("btnPrevisualizar");
+			var btnCargar = document.getElementById("btnEjecutarCarga");
+			var btnDescargar = document.getElementById("btnDescargarActualCsv");
+			var boxEstado = document.getElementById("boxEstadoCarga");
+			var cardPrev = document.getElementById("cardPrevisualizacion");
+			var boxWarn = document.getElementById("boxAdvertencias");
+			var tbodyMuestra = document.getElementById("tbodyMuestra");
+
+			var stTotalRegistros = document.getElementById("stTotalRegistros");
+			var stEstacionesUnicas = document.getElementById("stEstacionesUnicas");
+			var stTotalVariables = document.getElementById("stTotalVariables");
+			var stTotalCatalogo = document.getElementById("stTotalCatalogo");
+
+			function setEstado(tipo, msg) {
+				boxEstado.className = "carga-status " + tipo;
+				boxEstado.textContent = msg;
+			}
+
+			inArchivo.addEventListener("change", function () {
+				btnCargar.disabled = true;
+			});
+
+			async function enviarArchivo(accion) {
+				var file = inArchivo.files && inArchivo.files[0];
+				if (!file) {
+					setEstado("err", "Por favor seleccione primero un archivo Excel (.xlsx) o CSV (.csv).");
+					return;
+				}
+
+				var formData = new FormData();
+				formData.append("archivo", file);
+
+				var url = "/datosDimar/visorConsulta/api/carga?accion=" + encodeURIComponent(accion) +
+					"&modo=" + encodeURIComponent(selModo.value);
+
+				btnPrev.disabled = true;
+				btnCargar.disabled = true;
+				setEstado("info", accion === "cargar"
+					? "Actualizando base de datos dimarUN con " + file.name + "..."
+					: "Analizando y validando archivo " + file.name + "...");
+
+				try {
+					var resp = await fetch(url, {
+						method: "POST",
+						body: formData
+					});
+					var data = await resp.json();
+					if (!resp.ok || data.error) {
+						throw new Error(data.error || ("Error HTTP " + resp.status));
+					}
+
+					if (accion === "previsualizar") {
+						mostrarPrevisualizacion(data);
+						btnCargar.disabled = false;
+						setEstado("ok", "Archivo validado correctamente (" + data.totalRegistros + " registros listos). Haga clic en '2. Guardar y Actualizar Base de Datos' para aplicar los cambios.");
+					} else {
+						btnCargar.disabled = false;
+						setEstado("ok", "¡Actualización exitosa! Se procesaron " + data.registrosProcesados +
+							" registros y " + data.variablesProcesadas + " variables. Total actual en el visor: " +
+							data.totalInventarioActualEnBd + " series en " + data.totalEstacionesUnicasEnBd + " estaciones.");
+					}
+				} catch (err) {
+					setEstado("err", err.message);
+				} finally {
+					btnPrev.disabled = false;
+				}
+			}
+
+			function crearCelda(texto) {
+				var td = document.createElement("td");
+				td.textContent = texto == null ? "" : String(texto);
+				return td;
+			}
+
+			function mostrarPrevisualizacion(data) {
+				cardPrev.style.display = "block";
+				stTotalRegistros.textContent = Number(data.totalRegistros || 0).toLocaleString("es-CO");
+				stEstacionesUnicas.textContent = Number(data.estacionesUnicas || 0).toLocaleString("es-CO");
+				stTotalVariables.textContent = Number(data.totalRelacionesVariables || 0).toLocaleString("es-CO");
+				stTotalCatalogo.textContent = Number(data.totalParametrosCatalogo || 0).toLocaleString("es-CO");
+
+				var warns = data.advertencias || [];
+				if (warns.length > 0) {
+					boxWarn.style.display = "block";
+					boxWarn.textContent = "Advertencias (" + warns.length + "): " + warns.slice(0, 5).join(" | ");
+				} else {
+					boxWarn.style.display = "none";
+					boxWarn.textContent = "";
+				}
+
+				tbodyMuestra.innerHTML = "";
+				(data.muestra || []).forEach(function (it) {
+					var tr = document.createElement("tr");
+					tr.appendChild(crearCelda(it.idInventario));
+					tr.appendChild(crearCelda(it.codigoPais));
+					tr.appendChild(crearCelda(it.proveedor));
+					tr.appendChild(crearCelda(it.tipoDatos));
+					tr.appendChild(crearCelda(it.etiquetaEstacion || it.nombreEstacion));
+					tr.appendChild(crearCelda((it.departamento || "") + " / " + (it.litoral || "")));
+					tr.appendChild(crearCelda(it.latitudY));
+					tr.appendChild(crearCelda(it.longitudX));
+					tr.appendChild(crearCelda(it.estadoEstacion));
+					tr.appendChild(crearCelda(it.codigosVariables));
+					tr.appendChild(crearCelda(it.disciplinas));
+					tbodyMuestra.appendChild(tr);
+				});
+			}
+
+			btnPrev.addEventListener("click", function () {
+				enviarArchivo("previsualizar");
+			});
+
+			btnCargar.addEventListener("click", function () {
+				enviarArchivo("cargar");
+			});
+
+			btnDescargar.addEventListener("click", async function () {
+				try {
+					setEstado("info", "Descargando inventario actual desde la base de datos...");
+					var resp = await fetch("/datosDimar/visorConsulta/api?accion=buscar");
+					var data = await resp.json();
+					var lista = data.mapaItems || data.items || [];
+					if (!lista.length) {
+						setEstado("err", "No hay registros en la base de datos para exportar.");
+						return;
+					}
+					var headers = [
+						"id_inventario", "codigo_pais", "acronimo_responsable", "acronimo_procesador", "tipo_datos",
+						"categoria_datos", "modalidad_observacion", "categoria_plataforma", "categoria_estacion",
+						"litoral", "departamento", "municipio", "ubicacion_especifica", "nombre_estacion",
+						"latitud_y", "longitud_x", "estado_estacion", "fecha_inicio", "fecha_ultima_verificacion",
+						"frecuencia_muestreo", "profundidad_maxima_m", "cantidad_archivos", "codigos_variables",
+						"disciplinas", "metadato_uuid", "titulo_metadato", "doi_datos_normalizados",
+						"doi_datos_asociados", "estado_datos", "estado_metadatos", "observaciones"
+					];
+					var csvCell = function (v) {
+						var s = v == null ? "" : String(v);
+						return '"' + s.replace(/"/g, '""') + '"';
+					};
+					var lines = [headers.join(";")];
+					lista.forEach(function (it) {
+						lines.push([
+							it.idInventario, it.codigoPais, it.proveedor, it.procesador, it.tipoDatos,
+							it.categoriaDatos, it.modalidadObservacion, it.categoriaPlataforma, it.categoriaEstacion,
+							it.litoral, it.departamento, it.municipio, it.ubicacionEspecifica, it.nombreEstacion,
+							it.latitudY, it.longitudX, it.estadoEstacion, it.fechaInicio, it.fechaUltimaVerificacion,
+							it.frecuenciaMuestreo, it.profundidadMaximaM, it.cantidadArchivos, it.codigosVariables,
+							it.disciplinas, it.metadatoUuid, it.tituloMetadato, it.doiDatosNormalizados,
+							it.doiDatosAsociados, it.estadoDatos, it.estadoMetadatos, it.observaciones
+						].map(csvCell).join(";"));
+					});
+					var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+					var link = document.createElement("a");
+					link.href = URL.createObjectURL(blob);
+					link.download = "inventario_m5_for_183_actual.csv";
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+					setEstado("ok", "Inventario actual descargado (" + lista.length + " registros).");
+				} catch (err) {
+					setEstado("err", "No se pudo descargar el inventario: " + err.message);
+				}
+			});
+		})();
+		//]]>
+		</script>
+	</ui:define>
+</ui:composition>

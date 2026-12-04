@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visor de Consulta Oceanográfica - CECOLDO / SIADO</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="visor.css" />
+</head>
+<body>
+  <div class="govco-bar">
+    <a href="https://www.gov.co/" target="_blank" rel="noopener noreferrer" aria-label="Portal del Estado Colombiano GOV.CO">
+      <img src="images/logo-govco.png" alt="GOV.CO" class="govco-logo" />
+    </a>
+  </div>
+
+  <div class="institucional-banner">
+    <div class="institucional-inner">
+      <a href="https://www.mindefensa.gov.co/" target="_blank" rel="noopener noreferrer" class="institucional-link">
+        <img src="images/logo-mindefensa.png" alt="Ministerio de Defensa Nacional" class="logo-mindefensa" />
+      </a>
+      <a href="https://cecoldo.dimar.mil.co/" target="_blank" rel="noopener noreferrer" class="institucional-link">
+        <img src="images/logo-dimar-cecoldo-ide.png" alt="DIMAR - CECOLDO - IDE Marítima" class="logo-cecoldo-ide" />
+      </a>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-titles">
+        <span class="badge">CECOLDO / SIADO</span>
+        <h1>Visor de Consulta de Datos Oceanográficos y Marinos (M5-FOR-183)</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnExportarCsv" class="btn btn-secondary" type="button">Exportar CSV</button>
+      <a class="btn btn-outline" href="/datosDimar/pages/seguridad/login.xhtml">Acceso SIADO</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card filter-card">
+        <div class="filter-card-header">
+          <h2>Filtros de Consulta</h2>
+        </div>
+
+        <div class="filter-scroll-body">
+          <!-- SUBTITULO 1: TEMATICO -->
+          <div class="filter-section">
+            <h3 class="filter-subtitle">Temático</h3>
+
+            <label class="field">
+              <span>Proveedor de los datos</span>
+              <select id="fProveedor">
+                <option value="">Todos</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Tipo de datos</span>
+              <select id="fTipoDatos">
+                <option value="">Todos</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Categoría de la plataforma</span>
+              <select id="fCategoriaPlataforma">
+                <option value="">Todas</option>
+              </select>
+            </label>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="fModalidadObservacion">Modalidad de la observación</label>
+                <div class="tooltip-wrap">
+                  <button type="button" class="tooltip-trigger" aria-label="Información sobre Modalidad de observación">?</button>
+                  <div class="tooltip-popover" role="tooltip">
+                    <div class="tooltip-title">Modalidad de observación</div>
+                    <table class="tooltip-table">
+                      <thead>
+                        <tr>
+                          <th>Modalidad</th>
+                          <th>Ejemplos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>Estación fija continua</strong></td>
+                          <td>Mareógrafo, estación meteorológica costera, observatorio en muelle, plataforma offshore.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Estación autónoma</strong></td>
+                          <td>Boya oceanográfica, perfilador, fondeo con CTD, correntómetro ADCP o sensor de oleaje.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Estación de muestreo periódico</strong></td>
+                          <td>Punto de calidad de agua, sedimentos, plancton, microbiología o contaminantes visitado desde una embarcación.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Estación de campaña o proyecto</strong></td>
+                          <td>Punto utilizado únicamente durante un crucero, expedición, evaluación ambiental o proyecto de investigación.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Estación móvil</strong></td>
+                          <td>Boya derivante, flotador perfilador, planeador submarino o glider, vehículo autónomo.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Estación de fuente externa</strong></td>
+                          <td>Boya o estación operada por otra entidad, plataforma internacional o datos suministrados por terceros o mediante convenio.</td>
+                        </tr>
+                        <tr>
+                          <td><strong>Observación remota</strong></td>
+                          <td>Productos satelitales o radares costeros asociados con un área o punto de validación.</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <select id="fModalidadObservacion">
+                <option value="">Todas</option>
+              </select>
+            </div>
+
+            <label class="field">
+              <span>Categoría de la estación</span>
+              <select id="fCategoriaEstacion">
+                <option value="">Todas</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Disciplina</span>
+              <select id="fDisciplina">
+                <option value="">Todas</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Parámetro (variable)</span>
+              <select id="fParametro">
+                <option value="">Todos</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- SUBTITULO 2: TEMPORAL -->
+          <div class="filter-section">
+            <h3 class="filter-subtitle">Temporal</h3>
+            <div class="grid-2col">
+              <label class="field">
+                <span>Fecha inicial (Año)</span>
+                <select id="fAnioIni">
+                  <option value="">Todos</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Fecha final (Año)</span>
+                <select id="fAnioFin">
+                  <option value="">Todos</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- SUBTITULO 3: GEOGRAFICO -->
+          <div class="filter-section">
+            <h3 class="filter-subtitle">Geográfico</h3>
+
+            <label class="field">
+              <span>País</span>
+              <select id="fPais">
+                <option value="">Todos</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Departamento costero</span>
+              <select id="fDepartamento">
+                <option value="">Todos</option>
+              </select>
+            </label>
+
+            <div class="geo-tool-box">
+              <label class="checkbox-field">
+                <input id="chkShapefile" type="checkbox" />
+                <span>Filtro con archivo shapefile (.zip)</span>
+              </label>
+              <div id="boxShapefile" class="geo-subpanel hidden">
+                <input id="inShapefile" type="file" accept=".zip,.geojson,.json" />
+                <div class="geo-status-row">
+                  <span id="shpStatus" class="geo-hint">Seleccione un archivo .zip con el Shapefile</span>
+                  <button id="btnLimpiarShp" class="btn-mini" type="button">Quitar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="geo-tool-box">
+              <label class="checkbox-field">
+                <input id="chkBbox" type="checkbox" />
+                <span>Rectángulo geográfico envolvente</span>
+              </label>
+              <div id="boxBbox" class="geo-subpanel hidden">
+                <div class="bbox-cross">
+                  <div class="bbox-top">
+                    <label>Ymax (Lat N)
+                      <input id="fYmax" type="number" step="0.0001" placeholder="16.0" />
+                    </label>
+                  </div>
+                  <div class="bbox-mid">
+                    <label>Xmin (Lon W)
+                      <input id="fXmin" type="number" step="0.0001" placeholder="-82.0" />
+                    </label>
+                    <label>Xmax (Lon E)
+                      <input id="fXmax" type="number" step="0.0001" placeholder="-71.0" />
+                    </label>
+                  </div>
+                  <div class="bbox-bot">
+                    <label>Ymin (Lat S)
+                      <input id="fYmin" type="number" step="0.0001" placeholder="1.4" />
+                    </label>
+                  </div>
+                </div>
+                <div class="bbox-actions">
+                  <button id="btnDibujarBbox" class="btn-mini" type="button">Dibujar en el mapa</button>
+                  <button id="btnUsarVistaBbox" class="btn-mini" type="button">Usar vista actual</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-card-footer">
+          <div class="btn-row">
+            <button id="btnBuscar" class="btn btn-primary" type="button">Consultar</button>
+            <button id="btnLimpiar" class="btn btn-secondary" type="button">Limpiar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card stats">
+        <div class="stat">
+          <span class="stat-label">Series encontradas</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Estaciones en mapa</span>
+          <strong id="statEstaciones">0</strong>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="map-and-detail">
+        <div id="map" class="map-box"></div>
+
+        <section id="detalleCard" class="card detail hidden">
+          <div class="detail-header">
+            <h2 id="detalleTitulo">Detalle del conjunto</h2>
+            <button id="btnCerrarDetalle" class="btn-close" type="button" title="Cerrar">&times;</button>
+          </div>
+          <h3>Variables medidas en esta serie</h3>
+          <div id="detalleVariables" class="mini-table-wrap"></div>
+
+          <div id="detalleMeta" class="detail-meta" style="margin-top: 12px;"></div>
+
+          <h3>Series disponibles en esta misma estación</h3>
+          <div id="detalleSeriesEstacion" class="mini-table-wrap"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="termsModal" class="terms-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="terms-modal-card">
+      <div class="terms-modal-header">
+        <h2 id="termsModalTitle">Términos y condiciones</h2>
+      </div>
+      <div class="terms-modal-body">
+        <p class="terms-link-item">
+          <a href="https://www.dimar.mil.co/transparencia/politicas" target="_blank" rel="noopener noreferrer">
+            Términos y Condiciones
+          </a>
+        </p>
+        <p class="terms-link-item">
+          <a href="/datosDimar/images/Descargadatoslibres.mp4" target="_blank" rel="noopener noreferrer">
+            Video de búsqueda y descarga de datos
+          </a>
+        </p>
+        <div class="terms-modal-actions">
+          <label class="terms-check-label">
+            <input type="checkbox" id="chkAceptarTerminos" />
+            <span>Acepto términos y condiciones</span>
+          </label>
+          <button type="button" id="btnContinuarTerminos" class="btn btn-primary" disabled>Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="noDataModal" class="terms-modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="noDataModalTitle">
+    <div class="terms-modal-card nodata-modal-card">
+      <div class="terms-modal-header">
+        <h2 id="noDataModalTitle">Sin resultados en la consulta</h2>
+      </div>
+      <div class="terms-modal-body">
+        <p id="noDataModalMsg" class="nodata-modal-text">
+          La consulta realizada no arrojó datos para el área o los filtros seleccionados.
+        </p>
+        <div class="terms-modal-actions">
+          <button type="button" id="btnCerrarNoData" class="btn btn-primary">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/esri-leaflet@3.0.12/dist/esri-leaflet.js"></script>
+  <script src="https://unpkg.com/esri-leaflet-vector@4.2.5/dist/esri-leaflet-vector.js"></script>
+  <script src="https://unpkg.com/shpjs@latest/dist/shp.js"></script>
+  <script src="api-client.js?v=20261127b"></script>
+  <script src="geo-utils.js?v=20261127b"></script>
+  <script src="visor.js?v=20261127b"></script>
+</body>
+</html>
