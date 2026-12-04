@@ -1,7 +1,9 @@
 (function (global) {
   "use strict";
 
-  const API_URL = "api";
+  const ctxMatch = (global.location && global.location.pathname ? global.location.pathname : "").match(/^(\/[^/]+)\//);
+  const CTX_PATH = ctxMatch ? ctxMatch[1] : "/datosDimar";
+  const API_URL = CTX_PATH + "/visorConsulta/api";
 
   async function requestJson(queryString) {
     const res = await fetch(API_URL + "?" + queryString);
