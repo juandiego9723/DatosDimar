@@ -1,0 +1,647 @@
+:root {
+  --dimar-navy: #0b3c6f;
+  --dimar-blue: #1a73c9;
+  --dimar-green: #007958;
+  --dimar-green-dark: #005e44;
+  --series-color: #007bc1;
+  --perfil-color: #da4124;
+  --border: #d5e0ec;
+  --bg: #f4f7fb;
+  --text: #162436;
+  --muted: #52647a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.venta-app {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Sidebar izquierdo de filtros */
+.venta-sidebar {
+  width: 285px;
+  min-width: 265px;
+  max-width: 310px;
+  height: 100%;
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 500;
+  box-shadow: 2px 0 10px rgba(11, 60, 111, 0.08);
+}
+
+.venta-sidebar-header {
+  background: linear-gradient(135deg, var(--dimar-navy), var(--dimar-blue));
+  color: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.venta-sidebar-header h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.venta-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.venta-filters-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.v-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dimar-navy);
+}
+
+.v-field select,
+.v-field input[type="text"],
+.v-field input[type="number"],
+.v-field input[type="file"] {
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid #c4d3e3;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text);
+  background: #ffffff;
+}
+
+.v-field select:focus,
+.v-field input:focus {
+  outline: none;
+  border-color: var(--dimar-blue);
+  box-shadow: 0 0 0 2px rgba(26, 115, 201, 0.15);
+}
+
+.v-dates-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.v-geo-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 9px;
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v-check-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dimar-navy);
+  cursor: pointer;
+}
+
+.v-bbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.v-bbox-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v-bbox-cell span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.v-bbox-cell input {
+  width: 100%;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  border: 1px solid #c4d3e3;
+  border-radius: 4px;
+}
+
+.v-hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.venta-filters-footer {
+  padding: 9px 12px;
+  border-top: 1px solid var(--border);
+  background: #f8fafc;
+  display: flex;
+  gap: 8px;
+}
+
+.v-btn {
+  border: none;
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.v-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.v-btn-primary {
+  background: var(--dimar-blue);
+  color: #ffffff;
+  flex: 1;
+}
+
+.v-btn-primary:hover:not(:disabled) {
+  background: var(--dimar-navy);
+}
+
+.v-btn-secondary {
+  background: #e2e8f0;
+  color: var(--text);
+}
+
+.v-btn-secondary:hover:not(:disabled) {
+  background: #cbd5e1;
+}
+
+.v-btn-outline {
+  background: #ffffff;
+  color: var(--dimar-navy);
+  border: 1px solid #b6c8dc;
+  padding: 5px 8px;
+  font-size: 11.5px;
+}
+
+.v-btn-outline.active {
+  background: var(--dimar-navy);
+  color: #ffffff;
+  border-color: var(--dimar-navy);
+}
+
+/* Zona central del mapa */
+.venta-map-wrap {
+  flex: 1;
+  position: relative;
+  height: 100%;
+  min-width: 0;
+}
+
+#viewDiv {
+  width: 100%;
+  height: 100%;
+}
+
+.venta-map-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 52px;
+  z-index: 450;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.venta-map-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 450;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.legend-dot.series {
+  background: var(--series-color);
+}
+
+.legend-dot.perfiles {
+  background: var(--perfil-color);
+}
+
+.legend-dot.selected {
+  background: #f59e0b;
+}
+
+.venta-coords-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 450;
+  background: rgba(11, 60, 111, 0.86);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.venta-status-banner {
+  position: absolute;
+  top: 48px;
+  left: 52px;
+  z-index: 460;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: none;
+}
+
+/* Panel derecho: lista de resultados + resumen compra */
+.venta-right-panel {
+  width: 320px;
+  min-width: 280px;
+  height: 100%;
+  background: #ffffff;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 500;
+  box-shadow: -2px 0 10px rgba(11, 60, 111, 0.08);
+}
+
+.venta-results-header {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.venta-pager {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.venta-pager button {
+  border: 1px solid #c4d3e3;
+  background: #ffffff;
+  color: var(--dimar-navy);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.venta-pager button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.venta-results-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #f4f7fb;
+}
+
+.venta-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 24px 12px;
+}
+
+.venta-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--series-color);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.venta-card.tipo-perfil {
+  border-left-color: var(--perfil-color);
+}
+
+.venta-card.is-selected {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+.venta-card.is-active {
+  box-shadow: 0 0 0 2px rgba(26, 115, 201, 0.35);
+}
+
+.venta-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.venta-card-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--dimar-navy);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.venta-card-meta {
+  color: #334155;
+  margin: 2px 0;
+}
+
+.venta-card-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.venta-meta-link {
+  font-size: 11px;
+  color: var(--dimar-blue);
+  text-decoration: none;
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-weight: 600;
+}
+
+.venta-meta-link:hover {
+  background: #dbeafe;
+}
+
+/* Resumen verde inferior */
+.venta-summary {
+  background: var(--dimar-green);
+  color: #ffffff;
+  padding: 10px 12px;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.venta-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.venta-summary-row strong {
+  font-weight: 700;
+}
+
+.venta-summary-sel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.venta-summary-sel label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.venta-summary-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.v-btn-solicitar {
+  flex: 1;
+  background: #0ea5e9;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 8px 10px;
+}
+
+.v-btn-solicitar:hover:not(:disabled) {
+  background: #0284c7;
+}
+
+.v-btn-csv {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.v-btn-csv:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Modal de términos y condiciones */
+.venta-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 16px;
+}
+
+.venta-modal-backdrop.hidden {
+  display: none;
+}
+
+.venta-modal {
+  background: #ffffff;
+  border-radius: 10px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.venta-modal-header {
+  background: var(--dimar-navy);
+  color: #ffffff;
+  padding: 14px 18px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.venta-modal-body {
+  padding: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.venta-modal-body a {
+  color: var(--dimar-blue);
+  font-weight: 700;
+}
+
+.venta-modal-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: 600;
+  color: var(--dimar-navy);
+  cursor: pointer;
+}
+
+.venta-modal-footer {
+  padding: 12px 18px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Loader */
+.venta-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 600;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dimar-navy);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  display: none;
+}
+
+.venta-popup {
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 280px;
+}
+
+.venta-popup h4 {
+  margin: 0 0 6px 0;
+  color: var(--dimar-navy);
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+.venta-popup-row {
+  margin: 2px 0;
+}
+
+.venta-popup-actions {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .venta-sidebar {
+    width: 240px;
+    min-width: 220px;
+  }
+  .venta-right-panel {
+    width: 260px;
+    min-width: 240px;
+  }
+}
