@@ -11,9 +11,76 @@
 <link rel="stylesheet" href="/datosDimar/pages/themedimar.css" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<style type="text/css">
+	.venta-banner-overlay {
+		position: fixed;
+		inset: 0;
+		background: rgba(11, 31, 58, 0.72);
+		backdrop-filter: blur(3px);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 9999;
+		padding: 20px;
+		cursor: pointer;
+	}
+	.venta-banner-card {
+		position: relative;
+		max-width: 900px;
+		max-height: 90vh;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		cursor: default;
+	}
+	.venta-banner-close {
+		position: absolute;
+		top: -12px;
+		right: -12px;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		border: 2px solid #ffffff;
+		background: #0b3c6f;
+		color: #ffffff;
+		font-size: 20px;
+		font-weight: 700;
+		line-height: 1;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+	}
+	.venta-banner-close:hover {
+		background: #e86a17;
+	}
+	.venta-banner-img {
+		max-width: 92vw;
+		max-height: 82vh;
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		border-radius: 12px;
+		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+	}
+</style>
 
 		</h:head>
 		<h:body >
+
+			<div id="bannerPortalPago" class="venta-banner-overlay"
+				onclick="if(event.target===this){this.style.display='none';}"
+				title="Haga clic fuera o en la X para cerrar">
+				<div class="venta-banner-card">
+					<button type="button" class="venta-banner-close"
+						aria-label="Cerrar aviso"
+						onclick="document.getElementById('bannerPortalPago').style.display='none';">&#215;</button>
+					<img src="/datosDimar/images/aviso-portal-pago-datos-venta.jpg"
+						alt="Portal de pago de servicios de datos oceanográficos - CECOLDO DIMAR"
+						class="venta-banner-img" />
+				</div>
+			</div>
 
 			<h:form id="formini" target="_blank">
 			<input type="hidden" name="csrf" value="true"></input>
