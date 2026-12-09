@@ -15,14 +15,14 @@ body {
 }
 
 .govco-bar {
-  background: #1c3d71;
-  padding: 6px 24px;
+  background: #1C3D71;
+  padding: 10px 60px 10px 24px;
   display: flex;
   align-items: center;
 }
 
 .govco-logo {
-  height: 24px;
+  height: 20px;
   width: auto;
   display: block;
 }
@@ -30,17 +30,17 @@ body {
 .institucional-banner {
   background: #ffffff;
   border-bottom: 1px solid #dbe3ed;
-  padding: 10px 24px;
+  padding: 6px 24px;
 }
 
 .institucional-inner {
-  max-width: 1280px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 24px;
 }
 
 .institucional-link {
@@ -49,13 +49,13 @@ body {
 }
 
 .logo-mindefensa {
-  height: 78px;
+  height: 90px;
   width: auto;
   display: block;
 }
 
 .logo-cecoldo-ide {
-  height: 74px;
+  height: 65px;
   width: auto;
   display: block;
 }
